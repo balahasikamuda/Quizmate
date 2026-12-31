@@ -855,7 +855,7 @@ export class GeminiServerQuizProvider implements QuizGenerationProvider {
   readonly providerName = 'Gemini AI Exam Generator';
 
   async generateQuiz(input: QuizGenerationInput): Promise<QuizQuestion[]> {
-    const response = await fetch('/api/quiz/generate', {
+    const response = await fetch('https://quizmate-backend-guoh.onrender.com/api/quiz/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(input),
@@ -1087,3 +1087,4 @@ export function formatDuration(totalSeconds: number): string {
   if (mins === 0) return `${secs}s`;
   return `${mins}m ${String(secs).padStart(2, '0')}s`;
 }
+
